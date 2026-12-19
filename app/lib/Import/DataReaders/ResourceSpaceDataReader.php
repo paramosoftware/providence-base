@@ -127,6 +127,10 @@ class ResourceSpaceDataReader extends BaseDataReader {
 							$o_temp[$va_field['name']] = $va_field['value'];
 						}
                     }
+
+					// Adds the resource id to the array of data fields, since it does not comes from the API call
+					$o_temp['ref'] = $vn_resourcespace_id;
+
 					$vs_res_query = 'user='.$va_api['user'].'&function=get_resource_data&param1='.$vn_resourcespace_id;
         			$vs_hash = hash('sha256', $va_api['apiKey'].$vs_res_query);
                     $va_res_response = $o_client->request('GET', '?'.$vs_res_query.'&sign='.$vs_hash);
